@@ -20,7 +20,7 @@ A descrição é o único contexto que o próximo leitor (eu no futuro, outro ag
 5. **Decisões**: o que foi escolhido, o que foi descartado e por quê. Só inclua o que de fato foi decidido.
 6. **Verificação**: rode os comandos de teste/lint/build do projeto e cole o comando com o resultado real. Se algo não foi rodado, diga em "Não testado". Nunca escreva "testado" sem evidência.
 7. **Atenção**: compare o diff com o pedido original. Liste qualquer arquivo, dependência, schema ou config alterado fora do pedido e explique. Inclua incertezas e dívida deixada, ou escreva "nada".
-8. Título: verbo no imperativo, uma linha que se entende sozinha.
+8. Título: `<type>: <verbo no imperativo>`, uma linha que se entende sozinha, sem ponto final. O type é o prefixo da branch (`<type>/<descrição>`): `feat/pr-description` → `feat: adicione a skill pr-description`. Types: `feat`, `fix`, `chore`, `docs`, `test`, `ci`, `refactor`.
 9. Mantenha a descrição mais curta que a mudança. Se novos commits mudarem a evidência, atualize a descrição.
 
 ## Não faça
@@ -48,4 +48,5 @@ Resultado: descrição que bate com o diff e a evidência atuais.
 - **O projeto não tem comando de teste**: diga em "Não testado" o que ficou sem verificação e por quê.
 - **Branch base desconhecida**: use `gh pr view --json baseRefName` para um PR que já existe, ou `gh repo view --json defaultBranchRef` para um PR novo.
 - **`gh` ausente ou sem autenticação**: entregue título e descrição prontos para colar e diga que o PR não foi aberto nem atualizado.
-- **O projeto tem outra convenção de PR** (uma skill própria como `open-pr`, ou regras no `CLAUDE.md`/`AGENTS.md`) que diverge desta: não escolha sozinho. Mostre a diferença e pergunte qual vale.
+- **A branch não tem prefixo de type**: escolha o type pelo diff e diga ao usuário qual escolheu.
+- **O projeto tem outra convenção de PR** (uma skill própria como `open-pr`, ou regras no `CLAUDE.md`/`AGENTS.md`) que diverge desta: esta vale em todos os repositórios. Siga esta e avise o usuário do conflito, para alinhar a do projeto.
